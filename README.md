@@ -1,279 +1,159 @@
-# Playlist API - Backend de Lista de Reproducción
+# 🎵 Playlist API
 
 API REST desarrollada con Spring Boot para gestionar listas de reproducción y canciones.
 
-## 🚀 Estado de la Aplicación
+## 🚀 Características
 
-✅ **Aplicación ejecutándose en:** `http://localhost:8080`
-
-## 📋 Características Implementadas
-
-- ✅ API RESTful con Spring Boot 3.5.9
-- ✅ Base de datos H2 en memoria
+- ✅ CRUD completo de listas de reproducción
 - ✅ Autenticación HTTP Basic
+- ✅ Base de datos H2 en memoria
 - ✅ Validación de datos con Jakarta Validation
-- ✅ Manejo de excepciones centralizado
+- ✅ Manejo de errores centralizado
+- ✅ 25 pruebas unitarias y de integración
 - ✅ Arquitectura en capas (Controller, Service, Repository)
-- ✅ DTOs para separar modelo de dominio de API
 
-## 🔐 Credenciales de Acceso
+## 📋 Requisitos
 
-### Usuario Normal
-- **Username:** `user`
-- **Password:** `password`
+- Java 21
+- Maven 3.6+
 
-### Administrador
-- **Username:** `admin`
-- **Password:** `admin`
+## 🛠️ Tecnologías
 
-## 📡 Endpoints Disponibles
+- Spring Boot 3.5.9
+- Spring Data JPA
+- Spring Security
+- H2 Database
+- Hibernate Validator
+- JUnit 5 & Mockito
 
-### 1. Crear una lista de reproducción
-```http
-POST http://localhost:8080/lists
-Content-Type: application/json
-Authorization: Basic user password
+## ▶️ Ejecutar la Aplicación
 
-{
-  "nombre": "Lista 1",
-  "descripcion": "Lista de canciones de Spotify",
-  "canciones": [
-    {
-      "titulo": "Bohemian Rhapsody",
-      "artista": "Queen",
-      "album": "A Night at the Opera",
-      "anno": "1975",
-      "genero": "Rock"
-    },
-    {
-      "titulo": "Imagine",
-      "artista": "John Lennon",
-      "album": "Imagine",
-      "anno": "1971",
-      "genero": "Rock"
-    }
-  ]
-}
-```
-
-**Respuesta exitosa (201 Created):**
-```json
-{
-  "id": 1,
-  "nombre": "Lista 1",
-  "descripcion": "Lista de canciones de Spotify",
-  "canciones": [
-    {
-      "titulo": "Bohemian Rhapsody",
-      "artista": "Queen",
-      "album": "A Night at the Opera",
-      "anno": "1975",
-      "genero": "Rock"
-    },
-    {
-      "titulo": "Imagine",
-      "artista": "John Lennon",
-      "album": "Imagine",
-      "anno": "1971",
-      "genero": "Rock"
-    }
-  ]
-}
-```
-
-### 2. Obtener todas las listas
-```http
-GET http://localhost:8080/lists
-Authorization: Basic user password
-```
-
-### 3. Obtener una lista específica
-```http
-GET http://localhost:8080/lists/Lista 1
-Authorization: Basic user password
-```
-
-**Respuesta (404 Not Found) si no existe:**
-```json
-{
-  "error": "Si la lista no existe, debe devolver un '404 Not Found'"
-}
-```
-
-### 4. Eliminar una lista
-```http
-DELETE http://localhost:8080/lists/Lista 1
-Authorization: Basic user password
-```
-
-**Respuesta exitosa:** `204 No Content`
-
-## 🧪 Probar la API
-
-### Opción 1: Usando PowerShell (cURL)
-```powershell
-# Crear una lista
-$headers = @{
-    "Content-Type" = "application/json"
-}
-$body = @{
-    nombre = "Mi Playlist"
-    descripcion = "Lista de mis canciones favoritas"
-    canciones = @(
-        @{
-            titulo = "Hey Jude"
-            artista = "The Beatles"
-            album = "Hey Jude"
-            anno = "1968"
-            genero = "Rock"
-        }
-    )
-} | ConvertTo-Json
-
-Invoke-RestMethod -Uri "http://localhost:8080/lists" -Method Post -Headers $headers -Body $body -Credential (Get-Credential)
-```
-
-### Opción 2: Usando Postman o Advanced REST Client
-1. Abre Postman o Advanced REST Client
-2. Configura la autenticación: **Type:** Basic Auth
-   - Username: `user`
-   - Password: `password`
-3. Realiza las peticiones según los ejemplos anteriores
-
-### Opción 3: Usando curl (si lo tienes instalado)
 ```bash
-# Crear una lista
-curl -X POST http://localhost:8080/lists \
-  -u user:password \
-  -H "Content-Type: application/json" \
-  -d '{
-    "nombre": "Rock Classics",
-    "descripcion": "Las mejores canciones de rock",
-    "canciones": [
-      {
-        "titulo": "Stairway to Heaven",
-        "artista": "Led Zeppelin",
-        "album": "Led Zeppelin IV",
-        "anno": "1971",
-        "genero": "Rock"
-      }
-    ]
-  }'
+# Clonar el repositorio
+git clone https://github.com/Alejandroo04/playlist-api.git
+cd playlist-api
 
-# Obtener todas las listas
-curl -X GET http://localhost:8080/lists -u user:password
-
-# Obtener una lista específica
-curl -X GET "http://localhost:8080/lists/Rock Classics" -u user:password
-
-# Eliminar una lista
-curl -X DELETE "http://localhost:8080/lists/Rock Classics" -u user:password
+# Compilar y ejecutar
+./mvnw spring-boot:run
 ```
 
-## 🗄️ Base de Datos H2 Console
+La aplicación estará disponible en: `http://localhost:8080`
 
-Puedes acceder a la consola de H2 para ver los datos:
+## 🔐 Autenticación
 
-**URL:** `http://localhost:8080/h2-console`
+La API utiliza HTTP Basic Authentication:
 
-**Configuración de conexión:**
-- JDBC URL: `jdbc:h2:mem:playlistdb`
-- Username: `sa`
-- Password: (dejar en blanco)
+- **Usuario:** `user` / **Password:** `password`
+- **Admin:** `admin` / **Password:** `admin`
 
-## 📁 Estructura del Proyecto
+## 📡 Endpoints
+
+### Crear Lista
+```http
+POST /lists
+Content-Type: application/json
+Authorization: Basic user:password
+
+{
+  "nombre": "Rock Classics",
+  "descripcion": "Las mejores canciones de rock",
+  "canciones": [
+    {
+      "titulo": "Bohemian Rhapsody",
+      "artista": "Queen",
+      "album": "A Night at the Opera",
+      "anno": "1975",
+      "genero": "Rock"
+    }
+  ]
+}
+```
+
+### Obtener Todas las Listas
+```http
+GET /lists
+Authorization: Basic user:password
+```
+
+### Obtener Lista por Nombre
+```http
+GET /lists/{nombre}
+Authorization: Basic user:password
+```
+
+### Eliminar Lista
+```http
+DELETE /lists/{nombre}
+Authorization: Basic user:password
+```
+
+## 🧪 Ejecutar Tests
+
+```bash
+./mvnw test
+```
+
+## 📦 Estructura del Proyecto
 
 ```
 playlist-api/
-├── src/main/java/com/example/playlist/
-│   ├── config/
-│   │   └── SecurityConfig.java          # Configuración de seguridad
-│   ├── controller/
-│   │   └── ListaController.java         # Endpoints REST
-│   ├── dto/
-│   │   ├── CancionDTO.java              # DTO de Canción
-│   │   ├── ListaDTO.java                # DTO de Lista
-│   │   └── CreateListaRequest.java      # DTO para crear listas
-│   ├── exception/
-│   │   ├── GlobalExceptionHandler.java  # Manejo de errores
-│   │   └── ResourceNotFoundException.java
-│   ├── model/
-│   │   ├── Cancion.java                 # Entidad Canción
-│   │   └── Lista.java                   # Entidad Lista
-│   ├── repository/
-│   │   ├── CancionRepository.java       # Repositorio de Canción
-│   │   └── ListaRepository.java         # Repositorio de Lista
-│   ├── service/
-│   │   └── ListaService.java            # Lógica de negocio
-│   └── PlaylistApiApplication.java      # Clase principal
-└── src/main/resources/
-    └── application.properties           # Configuración de la app
+├── src/
+│   ├── main/
+│   │   ├── java/com/example/playlist/
+│   │   │   ├── config/          # Configuración de seguridad
+│   │   │   ├── controller/      # Controladores REST
+│   │   │   ├── dto/             # Data Transfer Objects
+│   │   │   ├── exception/       # Manejo de excepciones
+│   │   │   ├── model/           # Entidades JPA
+│   │   │   ├── repository/      # Repositorios Spring Data
+│   │   │   └── service/         # Lógica de negocio
+│   │   └── resources/
+│   │       └── application.properties
+│   └── test/                    # Pruebas unitarias e integración
+├── .gitignore
+├── pom.xml
+└── README.md
 ```
 
-## 🛠️ Tecnologías Utilizadas
+## 🗄️ Base de Datos
 
-- **Java 21**
-- **Spring Boot 3.5.9**
-- **Spring Data JPA**
-- **Spring Security**
-- **H2 Database** (en memoria)
-- **Hibernate Validator**
-- **Maven**
+La aplicación utiliza H2 Database en memoria. Puedes acceder a la consola en:
 
-## ▶️ Cómo Ejecutar
+**URL:** `http://localhost:8080/h2-console`
 
-### Requisito: JDK 21 instalado
+**Configuración:**
+- JDBC URL: `jdbc:h2:mem:playlistdb`
+- Username: `sa`
+- Password: (vacío)
 
-```powershell
-# Navegar al directorio del proyecto
-cd "C:\Users\Alejandro Garcia\Documents\playlist-api"
+## 📝 Respuestas HTTP
 
-# Configurar JAVA_HOME (necesario para Maven)
-$env:JAVA_HOME = "C:\Program Files\Java\jdk-21"
-$env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
+| Código | Descripción |
+|--------|-------------|
+| 200 OK | Petición exitosa |
+| 201 Created | Lista creada exitosamente |
+| 204 No Content | Lista eliminada exitosamente |
+| 400 Bad Request | Datos inválidos (ej: nombre vacío) |
+| 401 Unauthorized | Credenciales incorrectas |
+| 404 Not Found | Lista no encontrada |
 
-# Ejecutar la aplicación
-.\mvnw.cmd spring-boot:run
-```
+## 🧪 Cobertura de Tests
 
-### Desde IntelliJ IDEA
-1. Abre el proyecto en IntelliJ IDEA
-2. Espera a que Maven descargue las dependencias
-3. Haz clic derecho en `PlaylistApiApplication.java`
-4. Selecciona "Run 'PlaylistApiApplication'"
+- **25 tests** implementados
+- Pruebas de controlador (10)
+- Pruebas de servicio (11)
+- Pruebas de repositorio (9)
+- Pruebas de integración (5)
 
-## 🧪 Validaciones Implementadas
+## 📄 Licencia
 
-- ✅ El nombre de la lista es **obligatorio** (error 400 si es null o vacío)
-- ✅ Si una lista no existe, retorna **404 Not Found**
-- ✅ Eliminación exitosa retorna **204 No Content**
-- ✅ Creación exitosa retorna **201 Created** con la ubicación de la lista
+Este proyecto fue desarrollado como parte de un ejercicio académico.
 
-## 📝 Ejemplos de Respuestas de Error
+## 👤 Autor
 
-### 400 Bad Request (nombre vacío)
-```json
-{
-  "error": "El nombre de la lista no es válido (ej: null) debe devolver un error '400 Bad Request'"
-}
-```
-
-### 404 Not Found (lista no existe)
-```json
-{
-  "error": "Si la lista no existe, debe devolver un '404 Not Found'"
-}
-```
-
-## 🔄 Para Detener la Aplicación
-
-Presiona `Ctrl + C` en la terminal donde está corriendo la aplicación.
-
-## 📧 Soporte
-
-Para cualquier duda o problema, revisa los logs de la aplicación en la terminal.
+**Alejandro García**
+- GitHub: [@Alejandroo04](https://github.com/Alejandroo04)
 
 ---
 
-**¡La aplicación está lista para usar! 🎵**
-
+⭐ Si te gustó este proyecto, ¡dale una estrella!
