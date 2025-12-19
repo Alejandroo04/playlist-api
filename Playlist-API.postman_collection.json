@@ -1,0 +1,253 @@
+{
+	"info": {
+		"_postman_id": "playlist-api-collection",
+		"name": "Playlist API",
+		"description": "Colección de peticiones para probar la API de Playlist",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Crear Lista de Reproducción",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "password",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "user",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nombre\": \"Lista 1\",\n  \"descripcion\": \"Lista de canciones de Spotify\",\n  \"canciones\": [\n    {\n      \"titulo\": \"Bohemian Rhapsody\",\n      \"artista\": \"Queen\",\n      \"album\": \"A Night at the Opera\",\n      \"anno\": \"1975\",\n      \"genero\": \"Rock\"\n    },\n    {\n      \"titulo\": \"Imagine\",\n      \"artista\": \"John Lennon\",\n      \"album\": \"Imagine\",\n      \"anno\": \"1971\",\n      \"genero\": \"Rock\"\n    }\n  ]\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/lists",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"lists"
+					]
+				},
+				"description": "Crea una nueva lista de reproducción con canciones. Devuelve 201 Created si es exitoso."
+			},
+			"response": []
+		},
+		{
+			"name": "2. Obtener Todas las Listas",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "password",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "user",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/lists",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"lists"
+					]
+				},
+				"description": "Obtiene todas las listas de reproducción existentes."
+			},
+			"response": []
+		},
+		{
+			"name": "3. Obtener Lista por Nombre",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "password",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "user",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/lists/Lista 1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"lists",
+						"Lista 1"
+					]
+				},
+				"description": "Obtiene una lista específica por su nombre. Devuelve 404 si no existe."
+			},
+			"response": []
+		},
+		{
+			"name": "4. Eliminar Lista",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "password",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "user",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/lists/Lista 1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"lists",
+						"Lista 1"
+					]
+				},
+				"description": "Elimina una lista de reproducción. Devuelve 204 No Content si es exitoso, 404 si no existe."
+			},
+			"response": []
+		},
+		{
+			"name": "5. Crear Lista con Nombre Vacío (Error 400)",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "password",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "user",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nombre\": \"\",\n  \"descripcion\": \"Esta petición debe fallar\",\n  \"canciones\": []\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/lists",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"lists"
+					]
+				},
+				"description": "Prueba de validación: Debe devolver 400 Bad Request porque el nombre es vacío."
+			},
+			"response": []
+		},
+		{
+			"name": "6. Crear Lista Rock Classics",
+			"request": {
+				"auth": {
+					"type": "basic",
+					"basic": [
+						{
+							"key": "password",
+							"value": "password",
+							"type": "string"
+						},
+						{
+							"key": "username",
+							"value": "user",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"nombre\": \"Rock Classics\",\n  \"descripcion\": \"Las mejores canciones de rock de todos los tiempos\",\n  \"canciones\": [\n    {\n      \"titulo\": \"Stairway to Heaven\",\n      \"artista\": \"Led Zeppelin\",\n      \"album\": \"Led Zeppelin IV\",\n      \"anno\": \"1971\",\n      \"genero\": \"Rock\"\n    },\n    {\n      \"titulo\": \"Hotel California\",\n      \"artista\": \"Eagles\",\n      \"album\": \"Hotel California\",\n      \"anno\": \"1976\",\n      \"genero\": \"Rock\"\n    },\n    {\n      \"titulo\": \"Smoke on the Water\",\n      \"artista\": \"Deep Purple\",\n      \"album\": \"Machine Head\",\n      \"anno\": \"1972\",\n      \"genero\": \"Rock\"\n    }\n  ]\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/lists",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"lists"
+					]
+				},
+				"description": "Crea una lista con clásicos del rock."
+			},
+			"response": []
+		}
+	]
+}
+
