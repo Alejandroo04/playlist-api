@@ -154,4 +154,3 @@ La aplicación utiliza H2 Database en memoria. Puedes acceder a la consola en:
 
 ---
 
-⭐ Si te gustó este proyecto, ¡dale una estrella!
