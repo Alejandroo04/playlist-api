@@ -145,9 +145,7 @@ La aplicación utiliza H2 Database en memoria. Puedes acceder a la consola en:
 - Pruebas de repositorio (9)
 - Pruebas de integración (5)
 
-## 📄 Licencia
 
-Este proyecto fue desarrollado como parte de un ejercicio académico.
 
 ## 👤 Autor
 
